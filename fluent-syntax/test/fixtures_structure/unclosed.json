@@ -73,15 +73,87 @@
           "message": "Positional arguments must not follow named arguments",
           "span": {
             "type": "Span",
-            "start": 70,
-            "end": 70
+            "start": 38,
+            "end": 38
           }
         }
       ],
-      "content": "err03 = {\nFUNC(\narg\n,\nnamedArg: \"Value\"\n,\n",
+      "content": "err03 = {\n",
       "span": {
         "type": "Span",
         "start": 28,
+        "end": 38
+      }
+    },
+    {
+      "type": "Junk",
+      "annotations": [
+        {
+          "type": "Annotation",
+          "code": "E0003",
+          "arguments": [
+            "="
+          ],
+          "message": "Expected token: \"=\"",
+          "span": {
+            "type": "Span",
+            "start": 42,
+            "end": 42
+          }
+        }
+      ],
+      "content": "FUNC(\n",
+      "span": {
+        "type": "Span",
+        "start": 38,
+        "end": 44
+      }
+    },
+    {
+      "type": "Junk",
+      "annotations": [
+        {
+          "type": "Annotation",
+          "code": "E0003",
+          "arguments": [
+            "="
+          ],
+          "message": "Expected token: \"=\"",
+          "span": {
+            "type": "Span",
+            "start": 47,
+            "end": 47
+          }
+        }
+      ],
+      "content": "arg\n,\n",
+      "span": {
+        "type": "Span",
+        "start": 44,
+        "end": 50
+      }
+    },
+    {
+      "type": "Junk",
+      "annotations": [
+        {
+          "type": "Annotation",
+          "code": "E0003",
+          "arguments": [
+            "="
+          ],
+          "message": "Expected token: \"=\"",
+          "span": {
+            "type": "Span",
+            "start": 58,
+            "end": 58
+          }
+        }
+      ],
+      "content": "namedArg: \"Value\"\n,\n",
+      "span": {
+        "type": "Span",
+        "start": 50,
         "end": 70
       }
     },
