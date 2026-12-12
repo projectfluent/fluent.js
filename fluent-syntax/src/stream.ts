@@ -275,12 +275,14 @@ export class FluentParserStream extends ParserStream {
   }
 
   skipToNextEntryStart(junkStart: number): void {
-    let lastNewline = this.string.lastIndexOf(EOL, this.index);
-    if (junkStart < lastNewline) {
-      // Last seen newline is _after_ the junk start. It's safe to rewind
-      // without the risk of resuming at the same broken entry.
-      this.index = lastNewline;
-    }
+    // Rewind to the beginning of the Junk and scan forward from there. The
+    // first line of the Junk always belongs to it, but any following line
+    // which could start a new Entry ends it. Scanning from the Junk start is
+    // important: a broken Entry may be parsed far past such a line before the
+    // error is detected (e.g. an unclosed multiline placeable), and the lines
+    // in between must still be given a chance to parse as Entries.
+    // See https://github.com/projectfluent/fluent.js/issues/429.
+    this.index = junkStart;
     while (this.currentChar()) {
       // We're only interested in beginnings of line.
       if (this.currentChar() !== EOL) {

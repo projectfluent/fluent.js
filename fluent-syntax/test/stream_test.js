@@ -1,5 +1,5 @@
 import assert from "assert";
-import { ParserStream } from "../src/stream.ts";
+import { FluentParserStream, ParserStream } from "../src/stream.ts";
 
 suite("ParserStream", function () {
   test("next", function () {
@@ -160,5 +160,33 @@ suite("ParserStream", function () {
 
     assert.strictEqual("d", ps.peek());
     assert.strictEqual(undefined, ps.peek());
+  });
+});
+
+suite("FluentParserStream", function () {
+  test("skip_to_next_entry_start", function () {
+    // A broken Entry may be parsed past a line which looks like the start of
+    // a new Entry (e.g. an unclosed multiline placeable). Error recovery must
+    // still stop at the first such line, not at the position of the error.
+    // https://github.com/projectfluent/fluent.js/issues/429
+    const ps = new FluentParserStream("err = {\nFUNC(\narg\n,\nkey = Value\n");
+    // Simulate the error being detected on the "key" line.
+    ps.index = 20;
+
+    ps.skipToNextEntryStart(0);
+
+    assert.strictEqual(8, ps.index);
+    assert.strictEqual("FUNC(", ps.string.slice(ps.index).split("\n")[0]);
+  });
+
+  test("skip_to_next_entry_start_after_junk", function () {
+    // Lines which can't start a new Entry are part of the Junk.
+    const ps = new FluentParserStream("err = {\n,\n  indented\n# Comment\n");
+    ps.index = 16;
+
+    ps.skipToNextEntryStart(0);
+
+    assert.strictEqual(21, ps.index);
+    assert.strictEqual("# Comment", ps.string.slice(ps.index).split("\n")[0]);
   });
 });
